@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chloe Chan — Portrait</title>
+<meta name="description" content="A portrait of Chloe Chan, marketing and consumer insight, Hong Kong SAR.">
+<meta property="og:title" content="Chloe Chan — Portrait">
+<meta property="og:description" content="Marketing &amp; consumer insight. Hong Kong SAR.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232549c8'/><text x='50' y='68' font-family='monospace' font-size='46' fill='white' text-anchor='middle'>CC</text></svg>">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg: #fbfbf9;
+    --surface: #ffffff;
+    --muted: #f2f2ef;
+    --ink: #14161a;
+    --ink-2: #4a4f58;
+    --ink-3: #7c828d;
+    --rule: rgba(20, 22, 26, 0.11);
+    --rule-strong: rgba(20, 22, 26, 0.22);
+    --accent: #2549c8;
+    --accent-soft: rgba(37, 73, 200, 0.08);
+    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --rail: 224px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0d0e11;
+    --surface: #15171b;
+    --muted: #1b1e23;
+    --ink: #e9eaee;
+    --ink-2: #b3b8c2;
+    --ink-3: #838a96;
+    --rule: rgba(233, 234, 238, 0.13);
+    --rule-strong: rgba(233, 234, 238, 0.26);
+    --accent: #8ba4ff;
+    --accent-soft: rgba(139, 164, 255, 0.1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--ink); color: var(--bg);
+    padding: 10px 16px; z-index: 99; font-size: 13px;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+
+  /* ---------- layout ---------- */
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 40px 96px;
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+
+  /* ---------- rail ---------- */
+  .rail {
+    position: sticky;
+    top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .mark {
+    width: 38px; height: 38px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 9px;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .rail-name {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 14px 0 2px;
+  }
+  .rail-role {
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .nav { display: flex; flex-direction: column; gap: 1px; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    padding: 5px 0 5px 10px;
+    border-left: 1px solid var(--rule);
+    transition: color .18s, border-color .18s;
+  }
+  .nav a::before {
+    content: "";
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .nav a:hover { color: var(--ink); }
+  .nav a.active {
+    color: var(--ink);
+    border-left-color: var(--accent);
+  }
+  .nav a.active::before { opacity: 1; background: var(--accent); }
+
+  .rail-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .rail-foot .mono { line-height: 1.7; }
+
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: flex-start;
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color .18s, border-color .18s;
+  }
+  .theme-btn:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .theme-btn .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ---------- main ---------- */
+  main { min-width: 0; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .sec-head h2 {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .sec-head .line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .sec-head .count {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+  }
+
+  .hero { margin-bottom: 44px; }
+  .hero .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin: 0 0 20px;
+  }
+  .hero h1 {
+    font-size: clamp(33px, 4.6vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    font-weight: 500;
+    margin: 0 0 22px;
+    max-width: 15ch;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lede {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 58ch;
+  }
+
+  /* ---------- portrait plate ---------- */
+  .portrait { margin: 0 0 40px; }
+
+  .plate {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 520px;
+    background: var(--muted);
+    border: 1px solid var(--rule-strong);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .plate img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+  .plate.has-photo img { opacity: 1; }
+
+  .pending {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 16px;
+    background:
+      radial-gradient(120% 90% at 30% 12%, var(--surface) 0%, var(--muted) 100%);
+  }
+  .plate.has-photo .pending { display: none; }
+
+  .pending svg { width: 46%; height: auto; opacity: .5; }
+  .pending .silhouette { fill: var(--rule-strong); }
+  .pending .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .portrait figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 520px;
+    margin-top: 12px;
+  }
+
+  /* ---------- meta grid ---------- */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 0 44px;
+  }
+  .meta-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 13px 14px 14px;
+    transition: border-color .2s;
+  }
+  .meta-card:hover { border-color: var(--rule-strong); }
+  .meta-card .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .meta-card .value {
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    display: block;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 3px;
+    transition: color .18s, border-color .18s;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+
+  /* reveal */
+  html.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+  html.js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html.js .reveal { opacity: 1; transform: none; } }
+
+  @media (max-width: 900px) {
+    .shell {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      padding: 36px 24px 72px;
+    }
+    .rail {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav { flex-direction: row; flex-wrap: wrap; gap: 0 16px; }
+    .nav a { border-left: 0; padding: 2px 0; }
+    .rail-foot { border-top: 0; padding-top: 0; }
+  }
+
+  @media (max-width: 520px) {
+    .meta-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+  }
+
+  @media print {
+    .rail, .back, .theme-btn { display: none; }
+    .shell { display: block; padding: 0; }
+    .reveal { opacity: 1; transform: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div>
+      <div class="rail-top">
+        <div class="mark" aria-hidden="true">CC</div>
+      </div>
+      <p class="rail-name">Chloe Chan</p>
+      <p class="rail-role">Marketing &amp; consumer insight<br>Hong Kong SAR</p>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">← Portfolio</a>
+      <a href="#portrait" class="active">Portrait</a>
+    </nav>
+
+    <div class="rail-foot">
+      <span class="mono">MSc Marketing<br>HKU Business School<br>2025 — 2026</span>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
+        <span class="dot" aria-hidden="true"></span><span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <section id="portrait" class="hero">
+      <p class="kicker">Portrait · Hong Kong SAR</p>
+      <h1>Chloe <em>Chan</em>.</h1>
+      <p class="lede">
+        One frame, one person. Marketing and consumer insight, currently completing an
+        MSc in Marketing at HKU Business School.
+      </p>
+    </section>
+
+    <figure class="portrait reveal">
+      <div class="plate" id="plate">
+        <img id="photo" src="assets/chloe.jpg" alt="Portrait of Chloe Chan" width="1024" height="1536" decoding="async">
+        <div class="pending" aria-hidden="true">
+          <svg viewBox="0 0 120 150" role="presentation">
+            <circle class="silhouette" cx="60" cy="46" r="24"></circle>
+            <path class="silhouette" d="M12 150c0-27 21.5-46 48-46s48 19 48 46z"></path>
+          </svg>
+          <span class="tag">Portrait pending</span>
+        </div>
+      </div>
+      <figcaption>
+        <span class="mono">Chloe Chan · 2026</span>
+        <span class="mono">01 / 01</span>
+      </figcaption>
+    </figure>
+
+    <div class="meta-grid reveal">
+      <div class="meta-card">
+        <span class="label">Subject</span>
+        <span class="value">Chloe Chan</span>
+      </div>
+      <div class="meta-card">
+        <span class="label">Based in</span>
+        <span class="value">Hong Kong SAR</span>
+      </div>
+      <div class="meta-card">
+        <span class="label">Frame</span>
+        <span class="value">4 : 5</span>
+      </div>
+      <div class="meta-card">
+        <span class="label">File</span>
+        <span class="value">assets/chloe.jpg</span>
+      </div>
+    </div>
+
+    <a class="back" href="index.html">Back to portfolio →</a>
+
+    <footer>
+      <span>© 2026 Chloe Chan</span>
+      <span>Portrait page</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var label = document.getElementById('themeLabel');
+
+  function apply(mode) {
+    root.setAttribute('data-theme', mode);
+    var dark = mode === 'dark';
+    btn.setAttribute('aria-pressed', String(dark));
+    label.textContent = dark ? 'Light' : 'Dark';
+    try { localStorage.setItem('cc-theme', mode); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem('cc-theme'); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  apply(saved || (prefersDark ? 'dark' : 'light'));
+
+  btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // show the photo only once it has actually decoded, so a missing
+  // file leaves the designed placeholder instead of a broken image
+  var plate = document.getElementById('plate');
+  var photo = document.getElementById('photo');
+
+  function reveal() { plate.classList.add('has-photo'); }
+
+  if (photo.complete && photo.naturalWidth > 0) {
+    reveal();
+  } else {
+    photo.addEventListener('load', function () {
+      if (photo.naturalWidth > 0) reveal();
+    });
+    photo.addEventListener('error', function () {
+      plate.classList.remove('has-photo');
+    });
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting || en.boundingClientRect.top < 0) {
+          en.target.classList.add('in');
+          revealer.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { revealer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
